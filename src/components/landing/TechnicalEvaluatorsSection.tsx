@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
@@ -66,9 +67,9 @@ export function TechnicalEvaluatorsSection() {
           </p>
         </div>
 
-        <div className="rounded-[2rem] border border-[var(--color-secondary)]/10 bg-white/80 p-5 shadow-[0_24px_48px_rgba(32,30,46,0.08)] backdrop-blur-sm sm:p-8 lg:p-10">
+        <div className="rounded-[2rem] border border-[var(--color-secondary)]/10 bg-white/80 p-5 shadow-[0_24px_48px_rgba(8,27,58,0.08)] backdrop-blur-sm sm:p-8 lg:p-10">
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(320px,1.08fr)] lg:gap-12">
-            <div className="relative overflow-hidden rounded-[1.75rem] shadow-[0_28px_56px_rgba(32,30,46,0.14)]">
+            <div className="relative overflow-hidden rounded-[1.75rem] shadow-[0_28px_56px_rgba(8,27,58,0.14)]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeItem.title}
@@ -78,13 +79,15 @@ export function TechnicalEvaluatorsSection() {
                   transition={{ duration: 0.35, ease: "easeOut" }}
                   className="relative aspect-[4/3]"
                 >
-                  <img
+                  <Image
+                    fill
+                    unoptimized
                     src={activeItem.imageSrc}
                     alt={activeItem.imageAlt}
                     className="h-full w-full object-cover"
                     loading="lazy"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[rgba(20,18,28,0.34)] to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[rgba(8,27,58,0.34)] to-transparent" />
                 </motion.div>
               </AnimatePresence>
             </div>

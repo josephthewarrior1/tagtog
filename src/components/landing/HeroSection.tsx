@@ -16,9 +16,9 @@ export function HeroSection() {
       >
         <source src="/videos/hero-event.mp4" type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-[rgba(16,10,16,0.56)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(19,13,22,0.78)_0%,rgba(19,13,22,0.62)_38%,rgba(19,13,22,0.24)_72%,rgba(19,13,22,0.12)_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_54%,rgba(255,92,122,0.12),transparent_24%)]" />
+      <div className="absolute inset-0 bg-[rgba(8,27,58,0.56)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,27,58,0.78)_0%,rgba(8,27,58,0.62)_38%,rgba(8,27,58,0.24)_72%,rgba(8,27,58,0.12)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_54%,rgba(0,73,255,0.12),transparent_24%)]" />
 
       <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-7xl items-center px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="relative z-10 w-full">

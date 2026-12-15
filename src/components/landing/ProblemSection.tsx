@@ -1,3 +1,4 @@
+import Image from "next/image";
 const problemCards = [
   {
     question: "Which version is the latest and correct one?",
@@ -37,13 +38,15 @@ export function ProblemSection() {
               key={card.question}
               className="group relative min-h-[280px] overflow-hidden rounded-[1.75rem] border border-[var(--color-secondary)]/10 bg-[var(--color-bg-dark)] shadow-sm"
             >
-              <img
+              <Image
+                fill
+                unoptimized
                 src={card.image}
                 alt=""
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
               />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(32,30,46,0.14)_0%,rgba(32,30,46,0.76)_78%,rgba(32,30,46,0.92)_100%)]" />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,27,58,0.14)_0%,rgba(8,27,58,0.76)_78%,rgba(8,27,58,0.92)_100%)]" />
               <div className="relative flex h-full flex-col justify-end p-6 sm:p-7">
                 <p className="text-xs font-bold text-white/52">0{index + 1}</p>
                 <p className="mt-4 max-w-sm text-xl font-semibold leading-8 text-white sm:text-[1.65rem]">

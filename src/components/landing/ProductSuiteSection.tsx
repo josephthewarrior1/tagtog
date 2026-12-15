@@ -11,7 +11,7 @@ function BrowserMockup({
   accent: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-[1.75rem] border border-[var(--color-secondary)]/12 bg-white shadow-[0_32px_60px_rgba(32,30,46,0.08)]">
+    <div className="overflow-hidden rounded-[1.75rem] border border-[var(--color-secondary)]/12 bg-white shadow-[0_32px_60px_rgba(8,27,58,0.08)]">
       <div className="flex items-center gap-2 border-b border-[var(--color-secondary)]/10 bg-[var(--color-bg-light)] px-5 py-3">
         <span className="h-3 w-3 rounded-full bg-[#f87171]" />
         <span className="h-3 w-3 rounded-full bg-[#fbbf24]" />

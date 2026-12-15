@@ -1,3 +1,4 @@
+import Image from "next/image";
 const whyItems = [
   {
     title: "Reliable Information",
@@ -54,7 +55,9 @@ export function WhyTagtogSection() {
                   index % 2 === 0 ? "md:grid-cols-[0.72fr_1.28fr]" : "md:grid-cols-[1.28fr_0.72fr]"
                 }`}
               >
-                <img
+                <Image
+                  width={1200} height={900}
+                  unoptimized
                   src={item.image}
                   alt=""
                   loading="lazy"

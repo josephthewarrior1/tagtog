@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
 
     return [
       { source: "/api/:path*", destination: `${backendUrl}/api/:path*` },
+      { source: "/admin", destination: `${adminUrl}/admin/index.html` },
       { source: "/admin/:path*", destination: `${adminUrl}/admin/:path*` },
     ];
   },

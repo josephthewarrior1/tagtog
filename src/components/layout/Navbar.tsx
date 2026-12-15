@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/BrandLogo";
 import React, { useState, useEffect } from "react";
 import { ChevronDown, X, Menu, Calendar, Users, ShieldCheck, CheckSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -83,15 +84,7 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
           {/* TAGTOG Brand Logo */}
           <div className="flex items-center gap-8">
             <a href="#" className="flex items-center gap-2 group">
-              <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center text-white font-extrabold text-sm tracking-tight shadow-xs group-hover:scale-105 transition-transform">
-                TT
-              </div>
-              <div className="flex items-baseline gap-1">
-                <span className="font-extrabold text-2xl tracking-[-0.03em] text-gray-950 font-sans">
-                  TAGTOG
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0080ff]" />
-              </div>
+              <BrandLogo eager className="h-auto w-32" />
             </a>
 
             {/* Desktop Nav Links */}

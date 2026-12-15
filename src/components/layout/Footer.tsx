@@ -1,4 +1,4 @@
-import React from "react";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export function Footer() {
   return (
@@ -8,12 +8,7 @@ export function Footer() {
           {/* Brand Col */}
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gray-900 flex items-center justify-center text-white font-bold text-sm">
-                TT
-              </div>
-              <span className="font-extrabold text-xl text-gray-900 tracking-tight">
-                TAGTOG
-              </span>
+              <BrandLogo className="h-auto w-40" />
             </div>
             <p className="text-xs text-gray-500 font-mono">
               TAG: Titan Andalan Global · TOG: Technology, Operations &amp; Growth

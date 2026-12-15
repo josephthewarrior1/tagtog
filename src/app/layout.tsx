@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Playfair_Display, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -22,6 +22,8 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
   weight: ["400", "500"],
 });
+
+export const viewport: Viewport = { themeColor: "#0049ff" };
 
 export const metadata: Metadata = {
   title: "TAGTOG | Everything in Flow. Everyone in Sync.",

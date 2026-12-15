@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 const brandLogos = [
@@ -83,7 +84,9 @@ export function TrustStripSection({ className }: TrustStripProps) {
                 key={`${track}-${logo.name}`}
                 className="group flex h-10 min-w-[88px] items-center justify-center sm:min-w-[104px]"
               >
-                <img
+                <Image
+                  width={24} height={24}
+                  unoptimized
                   src={logo.src}
                   alt={`${logo.name} logo`}
                   loading="lazy"

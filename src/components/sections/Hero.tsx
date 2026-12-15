@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Star, MessageSquare, Accessibility, Check, Sparkles, X, ChevronRight } from "lucide-react";
+import { Star, Accessibility, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface HeroProps {
@@ -40,7 +40,7 @@ export function Hero({ onOpenDemo }: HeroProps) {
           src="/images/bizzabo-hero-bg.jpg"
           alt="TAGTOG Connected Event Operations Background"
           fill
-          priority
+          preload
           className="object-cover object-center scale-[1.02] filter brightness-[0.72] contrast-[1.05]"
         />
         {/* Soft Radial and Linear Gradients for crystal-clear text readability */}
@@ -70,7 +70,7 @@ export function Hero({ onOpenDemo }: HeroProps) {
           <button
             type="button"
             onClick={() => onOpenDemo()}
-            className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#0080ff] hover:bg-[#0070e6] text-white font-semibold text-base shadow-lg shadow-blue-600/30 hover:shadow-blue-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+            className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[var(--brand-blue)] hover:bg-[var(--brand-blue-strong)] text-white font-semibold text-base shadow-lg shadow-blue-600/30 hover:shadow-blue-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
           >
             Get a Demo
           </button>
@@ -89,14 +89,14 @@ export function Hero({ onOpenDemo }: HeroProps) {
               </span>
             </div>
             <div className="flex flex-col items-start text-left">
-              <div className="flex items-center gap-0.5 text-[#0080ff]">
+              <div className="flex items-center gap-0.5 text-[var(--brand-sky)]">
                 {[...Array(4)].map((_, i) => (
-                  <Star key={i} className="w-3.5 h-3.5 fill-[#0080ff] text-[#0080ff]" />
+                  <Star key={i} className="w-3.5 h-3.5 fill-[var(--brand-sky)] text-[var(--brand-sky)]" />
                 ))}
                 <div className="relative w-3.5 h-3.5">
-                  <Star className="w-3.5 h-3.5 text-[#0080ff]" />
+                  <Star className="w-3.5 h-3.5 text-[var(--brand-sky)]" />
                   <div className="absolute inset-0 overflow-hidden w-[60%]">
-                    <Star className="w-3.5 h-3.5 fill-[#0080ff] text-[#0080ff]" />
+                    <Star className="w-3.5 h-3.5 fill-[var(--brand-sky)] text-[var(--brand-sky)]" />
                   </div>
                 </div>
               </div>
@@ -114,9 +114,9 @@ export function Hero({ onOpenDemo }: HeroProps) {
               <span className="text-white font-bold text-sm tracking-tight">Capterra</span>
             </div>
             <div className="flex flex-col items-start text-left">
-              <div className="flex items-center gap-0.5 text-[#0080ff]">
+              <div className="flex items-center gap-0.5 text-[var(--brand-sky)]">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-3.5 h-3.5 fill-[#0080ff] text-[#0080ff]" />
+                  <Star key={i} className="w-3.5 h-3.5 fill-[var(--brand-sky)] text-[var(--brand-sky)]" />
                 ))}
               </div>
               <span className="text-[11px] text-white/80 font-normal mt-0.5">171 reviews</span>
@@ -130,9 +130,9 @@ export function Hero({ onOpenDemo }: HeroProps) {
               <span className="text-[9px] text-white/80 font-light leading-tight">Peer Insights.</span>
             </div>
             <div className="flex flex-col items-start text-left">
-              <div className="flex items-center gap-0.5 text-[#0080ff]">
+              <div className="flex items-center gap-0.5 text-[var(--brand-sky)]">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-3.5 h-3.5 fill-[#0080ff] text-[#0080ff]" />
+                  <Star key={i} className="w-3.5 h-3.5 fill-[var(--brand-sky)] text-[var(--brand-sky)]" />
                 ))}
               </div>
               <span className="text-[11px] text-white/80 font-normal mt-0.5">71 reviews</span>
@@ -262,27 +262,23 @@ export function Hero({ onOpenDemo }: HeroProps) {
         )}
       </div>
 
-      {/* Floating Bottom Right: Yellow TAGTOG Chat Launcher */}
+      {/* Floating Bottom Right: TAGTOG Chat Launcher */}
       <div className="fixed bottom-5 right-5 z-40">
         <button
           type="button"
           onClick={() => setChatOpen(!chatOpen)}
-          className="w-12 h-12 rounded-full bg-[#FFE500] hover:bg-[#ebd300] text-gray-950 shadow-2xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer border-2 border-white/50"
+          className="w-12 h-12 rounded-full bg-white hover:bg-blue-50 text-gray-950 shadow-2xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer border-2 border-[var(--brand-line)]"
           aria-label="Open TAGTOG Chat"
           title="Chat with TAGTOG AI"
         >
-          <div className="font-extrabold text-base font-mono leading-none tracking-tight">
-            TT
-          </div>
+          <Image src="/icon.svg" alt="" width={32} height={32} unoptimized />
         </button>
 
         {chatOpen && (
           <div className="absolute bottom-16 right-0 w-80 sm:w-96 bg-white text-gray-900 rounded-2xl shadow-2xl border border-gray-200 overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-150">
-            <div className="bg-[#FFE500] p-4 text-gray-950 flex items-center justify-between">
+            <div className="bg-[var(--brand-tint)] p-4 text-gray-950 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-black text-[#FFE500] font-black flex items-center justify-center text-xs">
-                  TT
-                </div>
+                <Image src="/icon.svg" alt="" width={32} height={32} unoptimized />
                 <div>
                   <div className="font-bold text-sm leading-tight">TAGTOG Assistant</div>
                   <div className="text-[11px] text-gray-800 font-medium">Online · Connected Event Operations</div>
@@ -310,7 +306,7 @@ export function Hero({ onOpenDemo }: HeroProps) {
                     className={cn(
                       "max-w-[80%] rounded-2xl px-3.5 py-2.5 leading-relaxed shadow-2xs",
                       msg.sender === "user"
-                        ? "bg-[#0080ff] text-white rounded-br-xs"
+                        ? "bg-[var(--brand-blue)] text-white rounded-br-xs"
                         : "bg-white text-gray-900 border border-gray-200 rounded-bl-xs"
                     )}
                   >
@@ -330,7 +326,7 @@ export function Hero({ onOpenDemo }: HeroProps) {
               />
               <button
                 type="submit"
-                className="px-3.5 py-2 rounded-full bg-[#0080ff] text-white text-xs font-semibold hover:bg-[#0070e6] transition-colors"
+                className="px-3.5 py-2 rounded-full bg-[var(--brand-blue)] text-white text-xs font-semibold hover:bg-[var(--brand-blue-strong)] transition-colors"
               >
                 Send
               </button>

@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Inter, Roboto_Condensed } from "next/font/google";
 import { ArrowRight, CalendarCheck2, FileCheck2, GitBranch, LockKeyhole, Search, UsersRound } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
+import { CustomProjects } from "./CustomProjects";
 import { ReferenceNav } from "./ReferenceNav";
 import styles from "./ReferenceLanding.module.css";
 
@@ -34,7 +36,7 @@ const clear = [
 const audiences = [
   { title: "Event organizers", description: "Coordinate clients, vendors, teams, and approvals across complex events.", image: "hero-conference.jpg" },
   { title: "In-house teams", description: "Connect event and marketing communication work across your organization.", image: "before-planning.jpg" },
-  { title: "Hotels & venues", description: "Keep venue information and event responsibilities aligned.", image: "exhibition.jpg" },
+  { title: "Hotels & venues", description: "Keep venue information and event responsibilities aligned.", image: "exhibition.jpg", blueLighting: true },
   { title: "Government", description: "Bring clarity to event coordination, documents, and access.", image: "hero-conference.jpg" },
   { title: "Event partners", description: "Connect vendors, sponsors, and suppliers to the information they need.", image: "networking-venue.jpg" },
 ];
@@ -51,7 +53,7 @@ const footerGroups = [
   { title: "Platform", links: [["Ecosystem", "#platform"], ["CLEAR framework", "#clear"], ["Benefits", "#features"], ["Growth", "#integrations"]] },
   { title: "Who it is for", links: [["Organizers", "#solutions"], ["In-house teams", "#solutions"], ["Hotels & venues", "#solutions"], ["Government", "#solutions"], ["Event partners", "#solutions"]] },
   { title: "Explore", links: [["Event lifecycle", "#lifecycle"], ["Our approach", "#stories"], ["Practical AI", "#innovation"]] },
-  { title: "Get in touch", links: [["Talk to us", "/request-demo"], ["Request a demo", "/request-demo"], ["Discuss your needs", "/request-demo?interest=operations"]] },
+  { title: "Get in touch", links: [["Talk to us", "/request-demo"], ["Request a demo", "/request-demo"], ["Custom projects", "#custom-projects"]] },
 ];
 
 export function ReferenceLanding() {
@@ -62,7 +64,7 @@ export function ReferenceLanding() {
         <section className={styles.hero} aria-labelledby="hero-title">
           <Image className={styles.heroPhoto} src="/images/reference/hero-conference.jpg" alt="People gathered at a conference" fill sizes="100vw" preload />
           <div className={styles.heroShade} />
-          <ReferenceNav />
+          <ReferenceNav home />
           <div className={`${styles.container} ${styles.heroContent}`}>
             <Eyebrow>Technology. Operations. Growth.</Eyebrow>
             <h1 id="hero-title">Everything in Flow.<br /><span>Everyone in Sync.</span></h1>
@@ -101,7 +103,7 @@ export function ReferenceLanding() {
               <a className={`${styles.button} ${styles.buttonDark}`} href="#clear">See the CLEAR framework<ArrowRight aria-hidden="true" /></a>
             </div>
             <div className={styles.ecosystem}>
-              <div className={styles.ecosystemHeading}><Image src="/brand/tagtog-wordmark.svg?v=2" alt="TAGTOG" width={828} height={180} unoptimized /><p>Shared information. Connected responsibilities. Controlled access.</p></div>
+              <div className={styles.ecosystemHeading}><BrandLogo /><p>Shared information. Connected responsibilities. Controlled access.</p></div>
               <div className={styles.productGrid}>{products.map(({ name, title, description, icon: Icon }) => <article className={styles.product} key={name}><Icon aria-hidden="true" /><strong>{name}</strong><h3>{title}</h3><p>{description}</p></article>)}</div>
               <p className={styles.foundation}>One shared foundation, shaped by firsthand event-industry experience.</p>
             </div>
@@ -141,9 +143,11 @@ export function ReferenceLanding() {
         <section id="solutions" className={styles.solutions} aria-labelledby="solutions-title">
           <div className={styles.container}>
             <div className={styles.solutionsIntro}><div><Eyebrow>Built around your operations</Eyebrow><h2 id="solutions-title">For everyone behind<br />the event.</h2></div><div className={styles.introAside}><p>For organizations coordinating multiple teams, stakeholders, vendors, documents, and approval processes.</p><Link href="/request-demo" className={styles.textLink}>Discuss your needs<ArrowRight aria-hidden="true" /></Link></div></div>
-            <div className={styles.industryCards}>{audiences.map(audience => <Link href={`/request-demo?industry=${encodeURIComponent(audience.title)}`} key={audience.title} className={styles.industryCard}><div className={styles.industryPhoto}><Image src={`/images/reference/${audience.image}`} alt="" fill sizes="(max-width: 700px) 50vw, 18vw" /></div><div className={styles.industryCopy}><h3>{audience.title}</h3><p>{audience.description}</p><span className={styles.industryArrow}><ArrowRight aria-hidden="true" /></span></div></Link>)}</div>
+            <div className={styles.industryCards}>{audiences.map(audience => <Link href={`/request-demo?industry=${encodeURIComponent(audience.title)}`} key={audience.title} className={styles.industryCard}><div className={styles.industryPhoto}><Image className={audience.blueLighting ? styles.blueLighting : undefined} src={`/images/reference/${audience.image}`} alt="" fill sizes="(max-width: 700px) 90vw, (max-width: 1100px) 46vw, 18vw" /></div><div className={styles.industryCopy}><h3>{audience.title}</h3><p>{audience.description}</p><span className={styles.industryArrow}><ArrowRight aria-hidden="true" /></span></div></Link>)}</div>
           </div>
         </section>
+
+        <CustomProjects />
 
         <section id="stories" className={styles.stories} aria-labelledby="story-title">
           <div className={`${styles.container} ${styles.brandStoryGrid}`}>
@@ -166,7 +170,7 @@ export function ReferenceLanding() {
         <section className={styles.finalCta} aria-labelledby="cta-title"><div className={`${styles.container} ${styles.ctaGrid}`}><div><Eyebrow>Everything in Flow. Everyone in Sync.</Eyebrow><h2 id="cta-title">Bring everything<br />into flow.</h2></div><div className={styles.ctaAside}><p>Tell us how your team works today. Start with the capabilities that make your next step clearer.</p><div className={styles.ctaButtons}><DemoButton /><a href="#platform" className={`${styles.button} ${styles.buttonOutline}`}>Explore TAGTOG</a></div></div></div></section>
       </main>
 
-      <footer id="footer" className={styles.footer}><div className={styles.container}><div className={styles.footerMain}><div className={styles.footerBrand}><a href="#hero-title" className={styles.wordmark} aria-label="TAGTOG, back to top"><Image src="/brand/tagtog-wordmark.svg?v=2" alt="" width={828} height={180} unoptimized /></a><p>Technology. Operations. Growth.</p><p>Connected Event Operations Ecosystem</p></div>{footerGroups.map(group => <div className={styles.footerGroup} key={group.title}><h3>{group.title}</h3>{group.links.map(([label, href]) => <Link href={href} key={label}>{label}</Link>)}</div>)}<p className={styles.footerMotto}>Flow<br />Smarter.<br />Grow<br />Further.</p></div><div className={styles.footerBottom}><p>© {new Date().getFullYear()} TAGTOG. All rights reserved.</p><Link href="/request-demo">Contact TAGTOG</Link></div></div></footer>
+      <footer id="footer" className={styles.footer}><div className={styles.container}><div className={styles.footerMain}><div className={styles.footerBrand}><a href="#main-content" className={styles.wordmark} aria-label="TAGTOG, back to top"><BrandLogo alt="" /></a><p>Connected Event Operations Ecosystem</p></div>{footerGroups.map(group => <div className={styles.footerGroup} key={group.title}><h3>{group.title}</h3>{group.links.map(([label, href]) => href.startsWith("#") ? <a href={href} key={label}>{label}</a> : <Link href={href} key={label}>{label}</Link>)}</div>)}<p className={styles.footerMotto}>Flow<br />Smarter.<br />Grow<br />Further.</p></div><div className={styles.footerBottom}><p>© {new Date().getFullYear()} TAGTOG. All rights reserved.</p><Link href="/request-demo">Contact TAGTOG</Link></div></div></footer>
     </div>
   );
 }

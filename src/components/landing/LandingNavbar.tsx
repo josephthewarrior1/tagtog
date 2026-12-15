@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/BrandLogo";
 import { useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { navItems, productItems } from "@/data/landingContent";
@@ -12,10 +13,7 @@ export function LandingNavbar() {
     <header className="sticky top-0 z-50 border-b border-[var(--color-secondary)]/12 bg-[var(--color-bg-light)]/92 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="#platform" className="flex items-center gap-3" aria-label="TAGTOG home">
-          <span className="grid h-9 w-9 place-items-center rounded-md border border-[var(--color-secondary)]/10 bg-[var(--color-secondary)] text-white">
-            T
-          </span>
-          <span className="text-lg font-extrabold tracking-[0.08em]">TAGTOG</span>
+          <BrandLogo eager alt="" className="h-auto w-32 mix-blend-multiply" />
         </a>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
@@ -33,7 +31,7 @@ export function LandingNavbar() {
               <ChevronDown className={`h-4 w-4 transition-transform ${productsOpen ? "rotate-180" : ""}`} />
             </button>
             {productsOpen && (
-              <div className="absolute left-0 top-full mt-3 w-64 rounded-2xl border border-[var(--color-secondary)]/12 bg-white p-3 shadow-xl shadow-[rgba(32,30,46,0.08)]">
+              <div className="absolute left-0 top-full mt-3 w-64 rounded-2xl border border-[var(--color-secondary)]/12 bg-white p-3 shadow-xl shadow-[rgba(8,27,58,0.08)]">
                 {productItems.map((product) => (
                   <a
                     key={product.id}
@@ -62,7 +60,7 @@ export function LandingNavbar() {
         <div className="flex items-center gap-2">
           <a
             href="/request-demo"
-            className="hidden h-10 items-center rounded-md bg-[var(--color-primary)] px-4 text-sm font-bold text-white shadow-[0_16px_32px_rgba(255,92,122,0.18)] transition hover:-translate-y-0.5 hover:bg-[var(--color-primary-hover)] sm:inline-flex"
+            className="hidden h-10 items-center rounded-md bg-[var(--color-primary)] px-4 text-sm font-bold text-white shadow-[0_16px_32px_rgba(0,73,255,0.18)] transition hover:-translate-y-0.5 hover:bg-[var(--color-primary-hover)] sm:inline-flex"
           >
             Book a Demo
           </a>

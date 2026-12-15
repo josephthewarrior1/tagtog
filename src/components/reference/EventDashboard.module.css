@@ -3,9 +3,9 @@
   width: 100%;
   border-radius: 9px;
   background: #ffffff;
-  box-shadow: 0 19px 45px rgb(64 31 126 / 14%);
+  box-shadow: 0 19px 45px rgb(8 27 58 / 14%);
   overflow: hidden;
-  color: #17112a;
+  color: var(--brand-ink);
   font-family: Arial, Helvetica, sans-serif;
   text-align: left;
 }
@@ -19,18 +19,18 @@
 
 .sidebar {
   padding: 3.6cqw 2.75cqw;
-  background: linear-gradient(110deg, #51279a, #3c217d);
-  color: #d9c9f6;
+  background: linear-gradient(110deg, var(--brand-deep), var(--brand-navy));
+  color: var(--brand-on-dark);
 }
 
 .brand {
-  margin: 0 0 3.5cqw 1.15cqw;
-  color: #fff;
-  font-size: 2.4cqw;
-  font-weight: 800;
-  letter-spacing: -0.11cqw;
-  transform: scaleX(0.79);
-  transform-origin: left;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 3.5cqw;
+  padding: .6cqw;
+  border-radius: .5cqw;
+  background: #fff;
 }
 
 .menu {
@@ -50,7 +50,7 @@
 .menuItem svg {
   width: 1.7cqw;
   height: 1.7cqw;
-  color: #cfb8f6;
+  color: var(--brand-sky);
 }
 
 .active {
@@ -64,7 +64,7 @@
 .main {
   min-width: 0;
   padding: 7.6cqw 4.4cqw 0;
-  background: linear-gradient(125deg, #ffffff, #fcfaff);
+  background: linear-gradient(125deg, #ffffff, var(--brand-paper));
 }
 
 .header {
@@ -84,7 +84,7 @@
 
 .subtitle {
   margin-top: 0.6cqw;
-  color: #817890;
+  color: var(--brand-slate);
   font-size: 1.45cqw;
 }
 
@@ -117,11 +117,11 @@
 .metric {
   padding: 2.15cqw 2.65cqw 2.3cqw;
   border-radius: 1.3cqw;
-  background: #f6f2ff;
+  background: var(--brand-tint);
 }
 
 .metricLabel {
-  color: #817890;
+  color: var(--brand-slate);
   font-size: 1.45cqw;
   white-space: nowrap;
 }
@@ -136,13 +136,13 @@
 
 .metricComparison {
   margin-top: 1.2cqw;
-  color: #817890;
+  color: var(--brand-slate);
   font-size: 1.13cqw;
   white-space: nowrap;
 }
 
 .metricComparison span {
-  color: #6236d9;
+  color: var(--brand-blue);
   font-weight: 600;
 }
 
@@ -167,7 +167,7 @@
   align-items: center;
   gap: 0.7cqw;
   padding: 0.8cqw 1cqw;
-  border: 1px solid #f0f0ee;
+  border: 1px solid var(--brand-line);
   border-radius: 0.8cqw;
   font-size: 1.13cqw;
   font-weight: 400;
@@ -186,7 +186,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  color: #b5b6b3;
+  color: var(--brand-slate);
   font-size: 0.95cqw;
 }
 
@@ -216,7 +216,7 @@
 }
 
 .chartTooltip span {
-  color: #817890;
+  color: var(--brand-slate);
   font-size: 1.3cqw;
 }
 
@@ -225,6 +225,6 @@
   justify-content: space-between;
   margin-top: 1.2cqw;
   padding-left: 2.5cqw;
-  color: #a1a39f;
+  color: var(--brand-slate);
   font-size: 1.05cqw;
 }

@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/BrandLogo";
 import { FaInstagram, FaLinkedin } from "react-icons/fa";
 import { MdEmail, MdLocationOn } from "react-icons/md";
 import { footerColumns } from "@/data/landingContent";
@@ -9,10 +10,7 @@ export function LandingFooter() {
         <div className="grid gap-10 border-t border-white/10 pt-10 lg:grid-cols-[1.1fr_2fr]">
           <div>
             <div className="flex items-center gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-md border border-white/16 bg-white text-[var(--color-secondary)]">
-                T
-              </span>
-              <span className="text-lg font-extrabold tracking-[0.08em]">TAGTOG</span>
+              <BrandLogo className="h-auto w-40 rounded-md bg-white p-2" />
             </div>
             <p className="mt-4 max-w-sm text-sm leading-7 text-white/58">
               Connected event operations across EMS, PMS, CRM, and IAM.

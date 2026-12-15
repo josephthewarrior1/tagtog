@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 const startSmallItems = [
@@ -57,7 +58,9 @@ export function StartSmallSection() {
 
         <div className="grid gap-6 xl:grid-cols-[1.36fr_0.64fr]">
           <article className="relative min-h-[560px] overflow-hidden rounded-[2rem] bg-black">
-            <img
+            <Image
+              width={1600} height={1067}
+              unoptimized
               src={activeItem.image}
               alt={activeItem.title}
               loading="lazy"
@@ -101,7 +104,9 @@ export function StartSmallSection() {
                 aria-pressed={activeIndex === index}
               >
                 <div className="flex items-start gap-4">
-                  <img
+                  <Image
+                    width={64} height={64}
+                    unoptimized
                     src={item.image}
                     alt=""
                     loading="lazy"

@@ -3,26 +3,34 @@
   z-index: 20;
   width: 100%;
   color: var(--brand-ink);
-  background: color-mix(in srgb, var(--brand-paper) 96%, transparent);
+  background: #fff;
+  box-shadow: 0 1px 0 var(--brand-line);
   font-family: var(--font-reference-sans), Arial, sans-serif;
 }
 
 .solid {
-  background: var(--brand-paper);
+  box-shadow: none;
+  border-bottom: 1px solid var(--brand-line);
 }
 
 .nav {
   display: flex;
   align-items: center;
-  width: 89%;
-  max-width: 1424px;
-  height: min(5.56vw, 89px);
+  width: 87.2%;
+  max-width: 1395px;
+  height: clamp(78px, 6.45vw, 94px);
   margin: 0 auto;
 }
 
 .logo {
   flex: 0 0 auto;
-  margin-right: min(7.8vw, 125px);
+  margin-right: clamp(28px, 5vw, 80px);
+}
+
+.logoImage {
+  display: block;
+  width: clamp(136px, 11.5vw, 172px);
+  height: auto;
 }
 
 .primary,
@@ -46,7 +54,7 @@
   background: transparent;
   color: var(--brand-ink);
   font: inherit;
-  font-size: min(0.834vw, 13.35px);
+  font-size: clamp(13px, .95vw, 15px);
   font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
@@ -55,8 +63,8 @@
 }
 
 .navLink svg {
-  width: min(0.7vw, 11px);
-  height: min(0.7vw, 11px);
+  width: 11px;
+  height: 11px;
   transition: transform 160ms ease;
 }
 
@@ -73,12 +81,12 @@
   align-items: center;
   justify-content: center;
   gap: min(0.6vw, 10px);
-  width: min(10.35vw, 166px);
-  height: min(2.64vw, 42px);
+  width: clamp(134px, 11vw, 166px);
+  height: 42px;
   border-radius: 999px;
   background: var(--brand-blue);
   color: #fff;
-  font-size: min(0.835vw, 13.36px);
+  font-size: clamp(13px, .95vw, 15px);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -107,7 +115,7 @@
   border: 1px solid var(--brand-line);
   border-radius: 8px;
   background: #fff;
-  box-shadow: 0 12px 30px #0006;
+  box-shadow: 0 12px 30px #081b3a1f;
 }
 
 .dropdownPanel a {
@@ -142,14 +150,21 @@
   display: none;
 }
 
-@media (max-width: 700px) {
+@media (700px < width <= 1100px) {
+  .nav { width: calc(100% - 80px); }
+}
+
+@media (max-width: 920px) {
   .nav {
-    width: calc(100% - 40px);
     height: 72px;
   }
 
   .logo {
     margin-right: 0;
+  }
+
+  .logoImage {
+    width: 132px;
   }
 
   .primary,
@@ -185,7 +200,7 @@
     border-top: 1px solid var(--brand-line);
     border-bottom: 1px solid var(--brand-line);
     background: var(--brand-paper);
-    box-shadow: 0 14px 30px #0008;
+    box-shadow: 0 14px 30px #081b3a21;
   }
 
   .mobileGroup p {
@@ -226,15 +241,13 @@
   }
 }
 
+@media (max-width: 700px) {
+  .nav { width: calc(100% - 40px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .navLink svg,
   .demo {
     transition: none;
   }
-}
-
-.logoImage {
-  display: block;
-  width: clamp(128px, 11vw, 168px);
-  height: auto;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { BrandLogo } from "@/components/BrandLogo";
 import { useEffect, useId, useRef, useState } from "react";
 import styles from "./ReferenceNav.module.css";
 
@@ -9,28 +9,29 @@ const navigation = [
   {
     label: "Platform",
     links: [
-      { label: "Overview", href: "/#platform" },
-      { label: "CLEAR framework", href: "/#clear" },
-      { label: "Benefits", href: "/#features" },
-      { label: "Grow your ecosystem", href: "/#integrations" },
+      { label: "Overview", href: "#platform" },
+      { label: "CLEAR framework", href: "#clear" },
+      { label: "Benefits", href: "#features" },
+      { label: "Grow your ecosystem", href: "#integrations" },
     ],
   },
   {
     label: "Solutions",
     links: [
-      { label: "Event organizers", href: "/#solutions" },
-      { label: "In-house teams", href: "/#solutions" },
-      { label: "Hotels & venues", href: "/#solutions" },
-      { label: "Event partners", href: "/#solutions" },
-      { label: "Government", href: "/#solutions" },
+      { label: "Event organizers", href: "#solutions" },
+      { label: "In-house teams", href: "#solutions" },
+      { label: "Hotels & venues", href: "#solutions" },
+      { label: "Event partners", href: "#solutions" },
+      { label: "Government", href: "#solutions" },
+      { label: "Custom projects", href: "#custom-projects" },
     ],
   },
   {
     label: "Explore",
     links: [
-      { label: "Our story", href: "/#stories" },
-      { label: "Practical AI", href: "/#innovation" },
-      { label: "The event lifecycle", href: "/#lifecycle" },
+      { label: "Our story", href: "#stories" },
+      { label: "Practical AI", href: "#innovation" },
+      { label: "The event lifecycle", href: "#lifecycle" },
     ],
   },
 ];
@@ -43,7 +44,7 @@ function Chevron() {
   );
 }
 
-export function ReferenceNav({ solid = false }: { solid?: boolean }) {
+export function ReferenceNav({ solid = false, home = false }: { solid?: boolean; home?: boolean }) {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -84,6 +85,14 @@ export function ReferenceNav({ solid = false }: { solid?: boolean }) {
     setMobileOpen(false);
   };
 
+  function sectionLink(link: { label: string; href: string }) {
+    return !home ? (
+      <Link key={link.label} href={`/${link.href}`} onClick={closeNavigation}>{link.label}</Link>
+    ) : (
+      <a key={link.label} href={link.href} onClick={closeNavigation}>{link.label}</a>
+    );
+  }
+
   return (
     <header
       ref={headerRef}
@@ -97,7 +106,7 @@ export function ReferenceNav({ solid = false }: { solid?: boolean }) {
     >
       <nav className={styles.nav} aria-label="Main navigation">
         <Link className={styles.logo} href="/" aria-label="TAGTOG home" onClick={closeNavigation}>
-          <Image src="/brand/tagtog-wordmark.svg?v=2" alt="" width={828} height={180} unoptimized loading="eager" className={styles.logoImage} />
+          <BrandLogo alt="" eager className={styles.logoImage} />
         </Link>
 
         <div className={styles.primary}>
@@ -115,11 +124,7 @@ export function ReferenceNav({ solid = false }: { solid?: boolean }) {
               </button>
               {activeDropdown === item.label && (
                 <div className={styles.dropdownPanel} id={`${prefix}-${item.label}`}>
-                  {item.links.map((link) => (
-                    <Link key={link.label} href={link.href} onClick={closeNavigation}>
-                      {link.label}
-                    </Link>
-                  ))}
+                  {item.links.map(sectionLink)}
                 </div>
               )}
             </div>
@@ -180,9 +185,7 @@ export function ReferenceNav({ solid = false }: { solid?: boolean }) {
           {navigation.map((item) => (
             <div className={styles.mobileGroup} key={item.label}>
               <p>{item.label}</p>
-              {item.links.map((link) => (
-                <Link key={link.label} href={link.href} onClick={closeNavigation}>{link.label}</Link>
-              ))}
+              {item.links.map(sectionLink)}
             </div>
           ))}
           <div className={styles.mobileBottom}>

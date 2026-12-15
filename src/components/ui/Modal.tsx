@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { X, CheckCircle2, ArrowRight } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { SITE_COPY } from "@/data/tagtogData";
 
 interface ModalProps {
@@ -15,49 +16,42 @@ export function DemoModal({ isOpen, onClose, defaultTopic = "" }: ModalProps) {
   const [workEmail, setWorkEmail] = useState("");
   const [company, setCompany] = useState("");
   const [role, setRole] = useState("");
-  const [problemText, setProblemText] = useState(defaultTopic);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const modalRef = useRef<HTMLDivElement>(null);
+  const [topic, setTopic] = useState({ initial: defaultTopic, value: defaultTopic });
+  const [submission, setSubmission] = useState<"idle" | "pending" | "submitted">("idle");
+  const isSubmitting = submission === "pending";
+  const isSubmitted = submission === "submitted";
+
+  if (topic.initial !== defaultTopic) {
+    setTopic({ initial: defaultTopic, value: defaultTopic || topic.value });
+  }
+  if (!isOpen && submission !== "idle") setSubmission("idle");
 
   useEffect(() => {
-    if (defaultTopic) {
-      setProblemText(defaultTopic);
-    }
-  }, [defaultTopic]);
-
-  useEffect(() => {
+    if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        onClose();
-      }
+      if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [isOpen, onClose]);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-      setIsSubmitted(false);
-    }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen]);
+    if (!isSubmitting) return;
+    const timer = window.setTimeout(() => setSubmission("submitted"), 500);
+    return () => window.clearTimeout(timer);
+  }, [isSubmitting]);
 
   if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName || !workEmail || !company || !role) return;
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 500);
+    setSubmission("pending");
   };
 
   return (
@@ -65,17 +59,14 @@ export function DemoModal({ isOpen, onClose, defaultTopic = "" }: ModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-heading"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[var(--brand-navy)]/60 backdrop-blur-xs"
     >
       <div
-        ref={modalRef}
-        className="relative w-full max-w-lg bg-white rounded-2xl border border-gray-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+        className="relative w-full max-w-lg max-h-[90dvh] bg-white rounded-2xl border border-[var(--brand-line)] shadow-2xl overflow-y-auto animate-in fade-in zoom-in-95 duration-150"
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/50">
-          <span className="font-mono text-xs font-semibold text-gray-500 uppercase tracking-wider">
-            TAGTOG Ecosystem
-          </span>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--brand-line)] bg-white">
+          <BrandLogo className="w-32 h-auto" eager />
           <button
             type="button"
             onClick={onClose}
@@ -112,7 +103,7 @@ export function DemoModal({ isOpen, onClose, defaultTopic = "" }: ModalProps) {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="e.g. Sarah Jenkins"
-                      className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[var(--brand-blue)] focus:ring-1 focus:ring-[var(--brand-blue)]"
                     />
                   </div>
 
@@ -127,7 +118,7 @@ export function DemoModal({ isOpen, onClose, defaultTopic = "" }: ModalProps) {
                       value={workEmail}
                       onChange={(e) => setWorkEmail(e.target.value)}
                       placeholder="name@company.com"
-                      className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[var(--brand-blue)] focus:ring-1 focus:ring-[var(--brand-blue)]"
                     />
                   </div>
                 </div>
@@ -144,7 +135,7 @@ export function DemoModal({ isOpen, onClose, defaultTopic = "" }: ModalProps) {
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="e.g. Apex Global"
-                      className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[var(--brand-blue)] focus:ring-1 focus:ring-[var(--brand-blue)]"
                     />
                   </div>
 
@@ -159,7 +150,7 @@ export function DemoModal({ isOpen, onClose, defaultTopic = "" }: ModalProps) {
                       value={role}
                       onChange={(e) => setRole(e.target.value)}
                       placeholder="e.g. Head of Events"
-                      className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[var(--brand-blue)] focus:ring-1 focus:ring-[var(--brand-blue)]"
                     />
                   </div>
                 </div>
@@ -171,10 +162,10 @@ export function DemoModal({ isOpen, onClose, defaultTopic = "" }: ModalProps) {
                   <input
                     id="modal-solve"
                     type="text"
-                    value={problemText}
-                    onChange={(e) => setProblemText(e.target.value)}
+                    value={topic.value}
+                    onChange={(e) => setTopic({ ...topic, value: e.target.value })}
                     placeholder="e.g. Live stage rundowns, vendor approvals, VIP protocols..."
-                    className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+                    className="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[var(--brand-blue)] focus:ring-1 focus:ring-[var(--brand-blue)]"
                   />
                 </div>
 
@@ -182,7 +173,7 @@ export function DemoModal({ isOpen, onClose, defaultTopic = "" }: ModalProps) {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-full font-semibold text-sm hover:bg-blue-700 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-[var(--brand-blue)] text-white rounded-full font-semibold text-sm hover:bg-[var(--brand-blue-strong)] active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? "Submitting..." : SITE_COPY.form.submitButton}
                     <ArrowRight className="w-4 h-4" />
@@ -199,7 +190,7 @@ export function DemoModal({ isOpen, onClose, defaultTopic = "" }: ModalProps) {
               <div className="w-12 h-12 rounded-full bg-green-50 border border-green-200 flex items-center justify-center mx-auto text-green-600">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900">Demo Request Received</h3>
+              <h2 id="modal-heading" className="text-xl font-bold text-gray-900">Demo Request Received</h2>
               <p className="text-sm text-gray-600 max-w-sm mx-auto leading-relaxed">
                 Thank you, <span className="font-semibold text-gray-900">{fullName}</span>. We&apos;ll be in touch at <span className="font-mono text-gray-900">{workEmail}</span> with walkthrough details tailored for <span className="font-semibold text-gray-900">{company}</span>.
               </p>
