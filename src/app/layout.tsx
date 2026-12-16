@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Playfair_Display, JetBrains_Mono } from "next/font/google";
+import { WhatsAppLink } from "@/components/reference/ContactLinks";
 import "./globals.css";
 
 const jakartaSans = Plus_Jakarta_Sans({
@@ -43,6 +44,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-white text-gray-900 font-sans antialiased">
         {children}
+        <WhatsAppLink floating />
       </body>
     </html>
   );

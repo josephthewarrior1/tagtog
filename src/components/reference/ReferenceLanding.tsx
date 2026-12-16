@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Inter, Roboto_Condensed } from "next/font/google";
 import { ArrowRight, CalendarCheck2, FileCheck2, GitBranch, LockKeyhole, Search, UsersRound } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { WhatsAppLink } from "./ContactLinks";
 import { CustomProjects } from "./CustomProjects";
 import { Partners } from "./Partners";
 import { ReferenceNav } from "./ReferenceNav";
@@ -54,7 +55,6 @@ const footerGroups = [
   { title: "Platform", links: [["Ecosystem", "#platform"], ["CLEAR framework", "#clear"], ["Benefits", "#features"], ["Growth", "#integrations"]] },
   { title: "Who it is for", links: [["Organizers", "#solutions"], ["In-house teams", "#solutions"], ["Hotels & venues", "#solutions"], ["Government", "#solutions"], ["Event partners", "#solutions"]] },
   { title: "Explore", links: [["Event lifecycle", "#lifecycle"], ["Partners & projects", "#partners"], ["Our approach", "#stories"], ["Practical AI", "#innovation"]] },
-  { title: "Get in touch", links: [["Talk to us", "/request-demo"], ["Request a demo", "/request-demo"], ["Custom projects", "#custom-projects"]] },
 ];
 
 export function ReferenceLanding() {
@@ -172,7 +172,33 @@ export function ReferenceLanding() {
         <section className={styles.finalCta} aria-labelledby="cta-title"><div className={`${styles.container} ${styles.ctaGrid}`}><div><Eyebrow>Everything in Flow. Everyone in Sync.</Eyebrow><h2 id="cta-title">Bring everything<br />into flow.</h2></div><div className={styles.ctaAside}><p>Tell us how your team works today. Start with the capabilities that make your next step clearer.</p><div className={styles.ctaButtons}><DemoButton /><a href="#platform" className={`${styles.button} ${styles.buttonOutline}`}>Explore TAGTOG</a></div></div></div></section>
       </main>
 
-      <footer id="footer" className={styles.footer}><div className={styles.container}><div className={styles.footerMain}><div className={styles.footerBrand}><a href="#main-content" className={styles.wordmark} aria-label="TAGTOG, back to top"><BrandLogo alt="" /></a><p>Connected Event Operations Ecosystem</p></div>{footerGroups.map(group => <div className={styles.footerGroup} key={group.title}><h3>{group.title}</h3>{group.links.map(([label, href]) => href.startsWith("#") ? <a href={href} key={label}>{label}</a> : <Link href={href} key={label}>{label}</Link>)}</div>)}<p className={styles.footerMotto}>Flow<br />Smarter.<br />Grow<br />Further.</p></div><div className={styles.footerBottom}><p>© {new Date().getFullYear()} TAGTOG. All rights reserved.</p><Link href="/request-demo">Contact TAGTOG</Link></div></div></footer>
+      <footer id="footer" className={styles.footer}>
+        <div className={styles.container}>
+          <div className={styles.footerMain}>
+            <div className={styles.footerBrand}>
+              <a href="#main-content" className={styles.wordmark} aria-label="TAGTOG, back to top"><BrandLogo alt="" /></a>
+              <p>Connected Event Operations Ecosystem</p>
+            </div>
+            {footerGroups.map(group => (
+              <div className={styles.footerGroup} key={group.title}>
+                <h3>{group.title}</h3>
+                {group.links.map(([label, href]) => <a href={href} key={label}>{label}</a>)}
+              </div>
+            ))}
+            <div className={styles.footerGroup}>
+              <h3>Get in touch</h3>
+              <Link href="/request-demo">Request a demo</Link>
+              <a href="#custom-projects">Custom projects</a>
+              <WhatsAppLink />
+            </div>
+            <p className={styles.footerMotto}>Flow<br />Smarter.<br />Grow<br />Further.</p>
+          </div>
+          <div className={styles.footerBottom}>
+            <p>© {new Date().getFullYear()} TAGTOG. All rights reserved.</p>
+            <Link href="/request-demo">Contact TAGTOG</Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -324,6 +324,7 @@
   .ctaAside { width: 48%; }
   .ctaButtons { flex-wrap: wrap; gap: 12px; }
   .ctaButtons .button { padding-inline: 16px; }
+  .footer { padding-bottom: 90px; }
   .footerMain { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 32px; }
   .footerBrand { grid-column: 1 / 4; grid-row: 1; }
   .footerMotto { grid-column: 4; grid-row: 1; }
@@ -486,7 +487,7 @@
   .ctaButtons { flex-wrap: wrap; gap: 12px; margin-top: 25px; }
   .ctaButtons .button { height: 45px; min-width: 137px; }
 
-  .footer { height: auto; }
+  .footer { height: auto; padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
   .footerMain { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 12px; padding-block: 37px 31px; }
   .footerBrand { grid-column: 1 / 4; grid-row: 1; }
   .wordmark img { width: 150px; }
