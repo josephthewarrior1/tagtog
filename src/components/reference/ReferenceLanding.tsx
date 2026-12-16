@@ -4,6 +4,7 @@ import { Inter, Roboto_Condensed } from "next/font/google";
 import { ArrowRight, CalendarCheck2, FileCheck2, GitBranch, LockKeyhole, Search, UsersRound } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CustomProjects } from "./CustomProjects";
+import { Partners } from "./Partners";
 import { ReferenceNav } from "./ReferenceNav";
 import styles from "./ReferenceLanding.module.css";
 
@@ -52,7 +53,7 @@ const pillars = [
 const footerGroups = [
   { title: "Platform", links: [["Ecosystem", "#platform"], ["CLEAR framework", "#clear"], ["Benefits", "#features"], ["Growth", "#integrations"]] },
   { title: "Who it is for", links: [["Organizers", "#solutions"], ["In-house teams", "#solutions"], ["Hotels & venues", "#solutions"], ["Government", "#solutions"], ["Event partners", "#solutions"]] },
-  { title: "Explore", links: [["Event lifecycle", "#lifecycle"], ["Our approach", "#stories"], ["Practical AI", "#innovation"]] },
+  { title: "Explore", links: [["Event lifecycle", "#lifecycle"], ["Partners & projects", "#partners"], ["Our approach", "#stories"], ["Practical AI", "#innovation"]] },
   { title: "Get in touch", links: [["Talk to us", "/request-demo"], ["Request a demo", "/request-demo"], ["Custom projects", "#custom-projects"]] },
 ];
 
@@ -148,6 +149,7 @@ export function ReferenceLanding() {
         </section>
 
         <CustomProjects />
+        <Partners />
 
         <section id="stories" className={styles.stories} aria-labelledby="story-title">
           <div className={`${styles.container} ${styles.brandStoryGrid}`}>

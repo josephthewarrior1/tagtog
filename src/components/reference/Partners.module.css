@@ -1,0 +1,109 @@
+.section {
+  background: white;
+  border-top: 1px solid var(--brand-line);
+  padding-block: clamp(40px, 4vw, 64px);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr);
+  width: 87.2%;
+  max-width: 1395px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.label {
+  color: var(--brand-blue);
+  font-size: clamp(11px, .8vw, 13px);
+  line-height: 1.4;
+  letter-spacing: .17em;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.partner {
+  display: grid;
+  justify-items: center;
+  grid-template-rows: auto 1fr;
+  padding-right: clamp(28px, 4vw, 64px);
+}
+
+.partnerLink {
+  align-self: center;
+  margin-top: 16px;
+  color: var(--brand-navy);
+  font-size: clamp(15px, 1.2vw, 19px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.partnerLink img {
+  width: clamp(164px, 14vw, 218px);
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+.partnerLink span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.partnerLink svg, .partnerLink:hover { color: var(--brand-blue); }
+
+.projects {
+  border-left: 1px solid var(--brand-line);
+  padding-left: clamp(28px, 4vw, 64px);
+}
+
+.brands {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 2.5vw, 40px) 18px;
+  margin-top: 30px;
+}
+
+.brands li {
+  display: grid;
+  justify-items: center;
+  grid-template-rows: 42px auto;
+  gap: 10px;
+  color: var(--brand-slate);
+  font-size: clamp(13px, .95vw, 15px);
+  line-height: 1.4;
+  letter-spacing: -.015em;
+  font-weight: 500;
+}
+
+.brands img {
+  align-self: center;
+  max-width: 94%;
+  height: auto;
+}
+
+@media (width <= 1100px) {
+  .layout { width: calc(100% - 80px); }
+}
+
+@media (width <= 840px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .partner { padding-right: 0; }
+  .partnerLink img { width: 148px; margin-bottom: 4px; }
+  .projects {
+    margin-top: 30px;
+    padding: 30px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--brand-line);
+  }
+}
+
+@media (width <= 700px) {
+  .layout { width: calc(100% - 40px); }
+}
+
+@media (width <= 580px) {
+  .brands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; margin-top: 24px; }
+  .brands li { font-size: 12px; gap: 7px; }
+  .brands img { max-width: 88%; }
+}

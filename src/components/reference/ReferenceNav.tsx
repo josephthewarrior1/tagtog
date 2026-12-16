@@ -29,6 +29,7 @@ const navigation = [
   {
     label: "Explore",
     links: [
+      { label: "Partners & projects", href: "#partners" },
       { label: "Our story", href: "#stories" },
       { label: "Practical AI", href: "#innovation" },
       { label: "The event lifecycle", href: "#lifecycle" },
