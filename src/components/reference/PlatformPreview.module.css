@@ -9,11 +9,17 @@
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -.042em;
-  margin-bottom: clamp(30px, 3.2vw, 50px);
+}
+.intro {
+  text-align: center;
+  color: var(--brand-slate);
+  font-size: clamp(16px, 1.28vw, 19px);
+  margin-block: 14px clamp(26px, 2.6vw, 40px);
+  text-wrap: balance;
 }
 .options {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 1.4vw, 22px);
 }
 .card {
@@ -26,8 +32,16 @@
   cursor: pointer;
   transition: background .22s;
 }
-.name { font-size: clamp(20px, 1.6vw, 26px); line-height: 1.25; font-weight: 500; letter-spacing: -.032em; }
+.name { font-size: clamp(18px, 1.55vw, 24px); line-height: 1.25; font-weight: 500; letter-spacing: -.032em; }
+.name span {
+  display: block;
+  font-size: clamp(28px, 2.4vw, 36px);
+  font-weight: 600;
+  color: var(--brand-blue);
+  margin-bottom: 5px;
+}
 .description {
+  max-width: 21em;
   font-size: clamp(14px, 1.11vw, 17px);
   line-height: 1.45;
   color: var(--brand-slate);
@@ -108,9 +122,10 @@
 :global(html):has(.dialog[open]) { overflow: hidden; }
 .example { position: relative; padding: 40px 36px 30px; }
 .close { position: absolute; top: 22px; right: 22px; }
-.label { display: flex; align-items: center; gap: 9px; color: var(--brand-blue); font-size: 15px; }
+.label { padding-right: 34px; display: flex; align-items: center; gap: 9px; color: var(--brand-blue); font-size: 15px; }
 .example h3 { font-size: 34px; line-height: 1.22; font-weight: 600; letter-spacing: -.04em; margin-top: 27px; }
 .example h3 + p { color: var(--brand-slate); font-size: 14px; }
+.label svg { flex-shrink: 0; }
 .sheet { margin-block: 24px; border-bottom: 1px solid #e2ecf7; }
 .switcher { display: flex; justify-content: center; gap: 13px; }
 .switcher button { border-color: #b8cee6; }
@@ -139,7 +154,6 @@
   font-weight: 600;
   font-size: 12px;
 }
-.role { color: var(--brand-blue); flex-shrink: 0; }
 .checkbox {
   border-radius: 6px;
   background: white;
@@ -150,20 +164,61 @@
 .checkbox[data-done="true"] { color: white; background: var(--brand-blue); box-shadow: none; }
 
 
-@media (max-width: 1110px) {
-  .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card { padding-top: 29px; }
-  .description { font-size: 16px; max-width: 19em; }
+.access {
+  display: grid;
+  justify-items: center;
 }
-@media (max-width: 600px) {
+.access::before {
+  content: "";
+  width: calc((100% + clamp(14px, 1.4vw, 22px)) * 2 / 3);
+  height: 30px;
+  border: 1px solid #99c6ff;
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
+}
+.access::after {
+  content: "";
+  background: #99c6ff;
+  width: 1px;
+  height: 52px;
+  margin-top: -30px;
+  grid-row: 2;
+}
+.access a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  font-size: 16px;
+  font-weight: 500;
+  padding-inline: 24px;
+  color: white;
+  background: var(--brand-blue);
+  border-radius: 100px;
+  transition: background .2s;
+}
+.access a:hover { background: var(--brand-blue-strong); }
+@media (max-width: 880px) {
+  .card { padding-inline: 10px; }
+  .description { text-wrap: pretty; }
+}
+@media (max-width: 780px) {
   .section { padding-block: 48px 58px; }
-  .section h2 { font-size: min(8.3vw, 40px); margin-bottom: 24px; }
+  .section h2 { font-size: min(8.3vw, 40px); }
+  .intro { margin-block: 12px 24px; font-size: 15px; }
+  .access::before, .access::after { display: none; }
+  .access { margin-top: 24px; }
+  .access a { font-size: 15px; min-height: 48px; }
   .options { grid-template-columns: 1fr; gap: 12px; }
   .card { text-align: left; position: relative; align-items: flex-start; padding: 23px 70px 23px 21px; border-radius: 16px; }
-  .name { font-size: 20px; }
-  .description { font-size: 14px; margin: 7px 0 0; min-height: 0; text-wrap: pretty; }
+  .name { font-size: 18px; }
+  .name span { font-size: 22px; margin-bottom: 3px; }
+  .description { font-size: 14px; max-width: none; margin: 7px 0 0; min-height: 0; text-wrap: pretty; }
   .mini { display: none; }
   .arrow { position: absolute; top: 50%; right: 19px; transform: translateY(-50%); margin-top: 0; width: 36px; height: 36px; }
+}
+@media (max-width: 600px) {
   .example { padding: 30px 19px 22px; }
   .example h3 { font-size: clamp(24px, 7.4vw, 31px); }
   .close { top: 15px; right: 12px; }

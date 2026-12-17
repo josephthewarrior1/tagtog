@@ -14,7 +14,7 @@ export default function RequestDemoPage() {
         <section className={styles.intro} aria-labelledby="demo-title">
           <p className={styles.eyebrow}>Request a demo</p>
           <h1 id="demo-title">See TAGTOG<br />in <em>action.</em></h1>
-          <p className={styles.description}>Explore how CRM, EMS, PMS, and IAM can connect your teams, information, responsibilities, and access. Start with the operational need that matters most to you.</p>
+          <p className={styles.description}>See how your team can manage contacts, plan projects, and run events from one TAGTOG Portal.</p>
           <div className={styles.benefits}>
             <div><span><CalendarDays /></span><p>Tailored<br />to your needs</p></div>
             <div><span><UsersRound /></span><p>Real use cases<br />for your team</p></div>
@@ -25,22 +25,22 @@ export default function RequestDemoPage() {
             <div className={styles.lanyard}><span>TAGTOG</span></div>
             <div className={styles.clasp} />
             <div className={styles.connection}>
-              <Image src="/images/reference/networking-venue.jpg" alt="Attendees connecting at an event" loading="eager" fill sizes="(max-width: 700px) 55vw, 320px" />
+              <Image src="/images/events/guest-assistance.webp" alt="Guests getting help at check-in" loading="eager" fill sizes="(max-width: 700px) 55vw, 320px" />
               <p>Meaningful<br />Connections</p>
             </div>
             <div className={styles.eventPhoto}>
-              <Image src="/images/reference/hero-conference.jpg" alt="A live conference with an engaged audience" loading="eager" fill sizes="200px" />
+              <Image src="/images/events/live-show.webp" alt="A performer under stage lights" loading="eager" fill sizes="200px" />
               <p>Everything<br />in Flow.<br />Everyone<br />in Sync. <ArrowUpRight size={20} /></p>
             </div>
             <div className={styles.badge}>
               <div className={styles.badgeTop}><span className={styles.slot} /><ArrowUpRight className={styles.badgeArrow} size={30} /><p>Flow Smarter.<br />Grow<br />Further.</p><small>TECHNOLOGY. OPERATIONS. GROWTH.</small></div>
-              <div className={styles.badgePhoto}><Image src="/images/reference/hero-conference.jpg" alt="" loading="eager" fill sizes="300px" /><BrandLogo alt="" eager className={styles.badgeLogo} /></div>
+              <div className={styles.badgePhoto}><Image src="/images/events/desk-support.webp" alt="" loading="eager" fill sizes="300px" /><BrandLogo alt="" eager className={styles.badgeLogo} /></div>
             </div>
             <span className={styles.handwriting}>More<br />Than<br />Events<span /></span>
           </div>
           <div className={styles.trust}>
-            <p>One connected event operations ecosystem</p>
-            <div><strong>CRM<small>Relationships</small></strong><strong>EMS<small>Event flow</small></strong><strong>PMS<small>Responsibilities</small></strong><strong>IAM<small>Identity &amp; access</small></strong></div>
+            <p>Three tools, one TAGTOG Portal</p>
+            <div><strong>CRM<small>Relationships</small></strong><strong>PMS<small>Projects</small></strong><strong>EMS<small>Events</small></strong></div>
           </div>
         </section>
 

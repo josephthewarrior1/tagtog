@@ -4,11 +4,13 @@ import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { portalUrl } from "./portal";
 import styles from "./ReferenceNav.module.css";
 
 const links = [
   { label: "Platform", id: "platform" },
   { label: "CLEAR", id: "clear" },
+  { label: "Gallery", id: "gallery" },
   { label: "Custom projects", id: "custom-projects" },
   { label: "Partners", id: "partners" },
 ];
@@ -60,7 +62,7 @@ export function ReferenceNav({ solid = false, home = false }: { solid?: boolean;
             home ? <a key={id} href={`#${id}`} onClick={close}>{label}</a>
               : <Link key={id} href={`/#${id}`} onClick={close}>{label}</Link>
           ))}
-          <a className={styles.signIn} href="https://portal.tagtog.id/" onClick={close}>
+          <a className={styles.signIn} href={portalUrl} onClick={close}>
             Sign in <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
           </a>
         </div>

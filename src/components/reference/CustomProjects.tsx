@@ -8,7 +8,7 @@ export function CustomProjects() {
     <section id="custom-projects" aria-labelledby="projects-title" className={styles.section}>
       <div className={styles.layout}>
         <div className={styles.photo}>
-          <Image src="/images/reference/keynote-blue.webp" alt="A speaker addressing a conference audience"
+          <Image src="/images/events/live-show.webp" alt="A performer steps into the spotlight on a blue stage"
             fill sizes="(max-width: 700px) 100vw, 50vw" unoptimized />
         </div>
         <div className={styles.copy}>

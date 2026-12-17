@@ -25,7 +25,7 @@ export default function CustomProjectPage() {
             or a workflow that needs to connect several systems.
           </p>
           <div className={styles.projectPhoto}>
-            <Image src="/images/reference/exhibition.jpg" alt="Guests at a live event in an exhibition hall" fill sizes="(max-width: 900px) 90vw, 46vw" loading="eager" />
+            <Image src="/images/events/arrivals.webp" alt="The check-in team welcomes guests at a hotel event" fill sizes="(max-width: 900px) 90vw, 46vw" loading="eager" />
           </div>
           <Link className={styles.backToProjects} href="/#custom-projects">
             <ArrowLeft size={16} aria-hidden="true" /> See project examples

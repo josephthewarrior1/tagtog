@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, CalendarDays, Check } from "lucide-react";
+import { ArrowDown, ArrowRight, ScanQrCode, Check } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { WhatsAppLink } from "./ContactLinks";
 import { ClearFramework } from "./ClearFramework";
 import { CustomProjects } from "./CustomProjects";
+import { EventGallery } from "./EventGallery";
 import { Partners } from "./Partners";
 import { PlatformPreview } from "./PlatformPreview";
 import { ReferenceNav } from "./ReferenceNav";
@@ -37,19 +38,20 @@ export function ReferenceLanding() {
                 </a>
               </div>
             </div>
-            <div className={styles.scene} aria-hidden="true">
-              <Image src="/images/reference/conference-guest.webp" alt="" width={1536} height={1024} preload unoptimized />
-              <div className={styles.session}>
-                <span><CalendarDays size={25} strokeWidth={1.8} /></span>
-                <div>Opening keynote<small>10:00 AM · Main stage</small></div>
+            <div className={styles.scene}>
+              <Image src="/images/events/qr-check-in.webp" alt="A guest shows his QR code at the registration desk" width={1536} height={1441} preload unoptimized />
+              <div className={styles.session} aria-hidden="true">
+                <span><ScanQrCode size={25} strokeWidth={1.8} /></span>
+                <div>QR check-in<small>Registration desk</small></div>
               </div>
-              <div className={styles.admitted}><Check size={22} strokeWidth={2.5} /> Checked in</div>
+              <div className={styles.admitted} aria-hidden="true"><Check size={22} strokeWidth={2.5} /> Checked in</div>
             </div>
           </div>
         </section>
         <Partners />
         <PlatformPreview />
         <ClearFramework />
+        <EventGallery />
         <CustomProjects />
       </main>
       <footer className={styles.footer} id="footer">
