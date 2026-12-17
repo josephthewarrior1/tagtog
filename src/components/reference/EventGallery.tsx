@@ -8,10 +8,10 @@ import styles from "./EventGallery.module.css";
 const photos = [
   { file: "attendee-check", title: "Guest check-in", alt: "Two team members work at laptops as a guest waits with his phone" },
   { file: "arrivals", title: "Guest arrivals", alt: "Guests line up beside the registration table in a hotel lobby" },
-  { file: "event-pass", title: "Badge collection", alt: "A team member hands an event pass to a guest across the counter" },
-  { file: "qr-check-in", title: "QR check-in", alt: "A guest presents a QR code on his phone at the check-in desk" },
-  { file: "desk-support", title: "Registration support", alt: "Two team members check the registration laptop together" },
   { file: "guest-assistance", title: "Guest assistance", alt: "Staff help two guests at the welcome desk" },
+  { file: "phone-support", title: "Mobile check-in", alt: "A team member and a guest check their phones together at registration" },
+  { file: "desk-team", title: "Registration team", alt: "Three staff members in red work together at a Lunar New Year event" },
+  { file: "campus-check-in", title: "Campus registration", alt: "A guest checks in on a laptop while the event team assists at the table" },
 ];
 
 export function EventGallery() {
@@ -32,7 +32,7 @@ export function EventGallery() {
   return (
     <section className={styles.section} id="gallery" aria-labelledby="gallery-title">
       <div className={styles.layout}>
-        <h2 id="gallery-title">At the check-in desk<span>.</span></h2>
+        <h2 id="gallery-title">TAGTOG in action<span>.</span></h2>
         <button className={styles.view} type="button" aria-haspopup="dialog" onClick={() => openPhoto(0)}>
           <Grid2X2 size={18} aria-hidden="true" /> View all {photos.length} photos
         </button>
@@ -46,7 +46,7 @@ export function EventGallery() {
           ))}
         </div>
       </div>
-      <dialog ref={dialog} className={styles.viewer} aria-label="Event check-in photos"
+      <dialog ref={dialog} className={styles.viewer} aria-label="TAGTOG event photos"
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
