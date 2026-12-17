@@ -134,11 +134,6 @@
   color: var(--brand-blue);
 }
 
-.accountPanel {
-  right: -12px;
-  left: auto;
-}
-
 .header a:focus-visible,
 .header button:focus-visible {
   outline: 2px solid var(--brand-blue);

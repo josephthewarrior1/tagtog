@@ -5,6 +5,8 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { useEffect, useId, useRef, useState } from "react";
 import styles from "./ReferenceNav.module.css";
 
+const portalUrl = "https://portal.tagtog.id/";
+
 const navigation = [
   {
     label: "Platform",
@@ -134,25 +136,7 @@ export function ReferenceNav({ solid = false, home = false }: { solid?: boolean;
         </div>
 
         <div className={styles.actions}>
-          <div className={styles.dropdown}>
-            <button
-              type="button"
-              className={styles.navLink}
-              data-dropdown="account"
-              aria-expanded={activeDropdown === "account"}
-              aria-controls={`${prefix}-account`}
-              onClick={() => setActiveDropdown(activeDropdown === "account" ? null : "account")}
-            >
-              Sign in<Chevron />
-            </button>
-            {activeDropdown === "account" && (
-              <div className={`${styles.dropdownPanel} ${styles.accountPanel}`} id={`${prefix}-account`}>
-                <Link href="/request-demo?interest=account" onClick={closeNavigation}>
-                  Talk to your event team
-                </Link>
-              </div>
-            )}
-          </div>
+          <a className={styles.navLink} href={portalUrl} onClick={closeNavigation}>Sign in</a>
           <Link className={styles.demo} href="/request-demo">
             Book a demo <span aria-hidden="true">→</span>
           </Link>
@@ -191,7 +175,7 @@ export function ReferenceNav({ solid = false, home = false }: { solid?: boolean;
           ))}
           <div className={styles.mobileBottom}>
             <Link href="/request-demo?interest=pricing" onClick={closeNavigation}>Pricing</Link>
-            <Link href="/request-demo?interest=account" onClick={closeNavigation}>Sign in</Link>
+            <a href={portalUrl} onClick={closeNavigation}>Sign in</a>
             <Link className={styles.demo} href="/request-demo" onClick={closeNavigation}>
               Book a demo <span aria-hidden="true">→</span>
             </Link>
