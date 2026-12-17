@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { ReferenceLanding } from "@/components/reference/ReferenceLanding";
 
 export const metadata: Metadata = {
-  title: "TAGTOG | Everything in Flow. Everyone in Sync.",
-  description: "TAGTOG is a connected event operations ecosystem. Bring teams, workflows, information, and access together through CRM, EMS, PMS, and IAM, from planning to reporting.",
+  title: "TAGTOG | Event management software",
+  description: "Plan your event, manage guests, and coordinate your team with TAGTOG. Book a demo or talk to us about a custom project.",
 };
 
 export default function Home() {

@@ -1,18 +1,14 @@
 import Image from "next/image";
 import { InquiryForm } from "./InquiryForm";
-import { Inter, Roboto_Condensed } from "next/font/google";
 import { ReferenceNav } from "@/components/reference/ReferenceNav";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ArrowUpRight, CalendarDays, UsersRound, Zap } from "lucide-react";
 import styles from "./request-demo.module.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-reference-sans", display: "swap" });
-const condensed = Roboto_Condensed({ subsets: ["latin"], variable: "--font-condensed", weight: ["600", "700", "800"], display: "swap" });
-
 export default function RequestDemoPage() {
   return (
     <div className={styles.page}>
-      <div className={`${inter.variable} ${condensed.variable}`}><ReferenceNav solid /></div>
+      <ReferenceNav solid />
 
       <main className={styles.layout}>
         <section className={styles.intro} aria-labelledby="demo-title">

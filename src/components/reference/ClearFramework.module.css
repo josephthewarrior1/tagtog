@@ -1,0 +1,88 @@
+.section {
+  width: var(--wrap);
+  margin-inline: auto;
+  padding-block: clamp(44px, 4.8vw, 78px) clamp(66px, 6.2vw, 100px);
+  border-top: 1px solid var(--brand-line);
+}
+.section h2 {
+  font-size: clamp(35px, 3.58vw, 54px);
+  font-weight: 600;
+  letter-spacing: -.042em;
+  line-height: 1.18;
+  margin-bottom: clamp(30px, 3.2vw, 50px);
+  text-align: center;
+}
+.section h2 span { color: var(--brand-blue); }
+.layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: clamp(16px, 1.65vw, 28px);
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, .86vw, 14px);
+}
+.tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: var(--ice);
+  border-radius: 17px;
+  font-size: clamp(14px, 1.12vw, 17px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.tabs button span:first-child {
+  font-size: clamp(40px, 4.4vw, 67px);
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--brand-blue);
+}
+.tabs button:hover { background: var(--sky); }
+.tabs button[aria-selected="true"] { background: var(--brand-blue); color: white; }
+.tabs button[aria-selected="true"] span:first-child { color: inherit; }
+.panel {
+  background: var(--brand-navy);
+  color: white;
+  padding: clamp(24px, 2.35vw, 36px);
+  border-radius: 20px;
+}
+.panel:focus-visible { outline: 3px solid var(--brand-sky); outline-offset: 4px; }
+.panel > span { color: #b6dcff; font-size: 14px; }
+.panel h3 {
+  margin-block: 10px;
+  font-size: clamp(25px, 2.1vw, 34px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.panel p {
+  font-size: clamp(15px, 1.14vw, 18px);
+  line-height: 1.6;
+  min-height: 4.8em;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .tabs button { padding: 24px 0; gap: 8px; }
+  .panel p { min-height: 3.2em; }
+}
+@media (max-width: 600px) {
+  .section { padding-block: 42px 54px; }
+  .section h2 { font-size: 7.15vw; margin-bottom: 24px; }
+  .layout { gap: 12px; }
+  .tabs { gap: 6px; }
+  .tabs button { padding: 15px 0; border-radius: 12px; font-size: 2.6vw; gap: 6px; }
+  .tabs button span:first-child { font-size: 8vw; }
+  .panel { padding: 21px 24px 24px; }
+  .panel p { min-height: 4.8em; }
+}
+@media (max-width: 379px) {
+  .tabs button span:last-child { display: none; }
+  .tabs button span:first-child { font-size: 28px; }
+  .panel p { min-height: 6.4em; }
+}

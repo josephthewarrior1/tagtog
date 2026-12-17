@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Inter } from "next/font/google";
 import { ArrowLeft } from "lucide-react";
 import { ReferenceNav } from "@/components/reference/ReferenceNav";
 import { InquiryForm } from "../request-demo/InquiryForm";
 import styles from "../request-demo/request-demo.module.css";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-reference-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Custom projects | TAGTOG",
@@ -16,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function CustomProjectPage() {
   return (
-    <div className={`${styles.page} ${inter.variable}`}>
+    <div className={styles.page}>
       <ReferenceNav solid />
       <main className={`${styles.layout} ${styles.projectLayout}`}>
         <section className={styles.intro} aria-labelledby="project-title">

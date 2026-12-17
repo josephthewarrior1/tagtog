@@ -1,114 +1,47 @@
-.section {
-  background: #fff;
-  color: var(--brand-ink);
-  border-top: 1px solid var(--brand-line);
-  padding-block: clamp(54px, 6.25vw, 100px);
-}
-
-.content {
-  width: 87.2%;
-  max-width: 1395px;
-  margin: auto;
+.section { background: var(--brand-navy); color: white; }
+.layout {
+  width: var(--wrap);
+  margin-inline: auto;
+  padding-block: clamp(66px, 6vw, 92px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(36px, 7vw, 112px);
-  align-items: start;
+  grid-template-columns: 47% 1fr;
+  gap: 8%;
+  align-items: center;
 }
-
-.label {
-  color: var(--brand-blue);
-  font-size: clamp(10px, .75vw, 12px);
-  line-height: 1.4;
-  font-weight: 650;
-  text-transform: uppercase;
-  letter-spacing: .17em;
+.photo { position: relative; aspect-ratio: 1.62; }
+.photo img { object-fit: cover; object-position: 91% center; border-radius: clamp(30px, 3.4vw, 56px); }
+.copy > span { color: #bae2ff; font-size: clamp(16px, 1.22vw, 20px); }
+.copy h2 {
+  margin-block: 23px 16px;
+  font-size: clamp(34px, 3.45vw, 52px);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.14;
+  text-wrap: balance;
 }
-
-.intro h2 {
-  margin-top: 18px;
-  color: var(--brand-navy);
-  font-size: clamp(36px, 3.65vw, 58px);
-  line-height: 1.04;
-  letter-spacing: -.055em;
-  font-weight: 550;
-}
-
-.intro h2 span {
-  display: block;
-  color: var(--brand-blue);
-}
-
-.description, .examples p {
-  color: var(--brand-slate);
-  font-size: clamp(15px, 1.13vw, 18px);
-  line-height: 1.65;
-  letter-spacing: -.015em;
-}
-
-.description { max-width: 510px; margin-top: 22px; }
-
-.cta {
+.copy p { font-size: clamp(16px, 1.3vw, 20px); line-height: 1.6; margin-bottom: 30px; max-width: 27em; }
+.copy a {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 26px;
-  min-height: 48px;
-  padding: 12px 23px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #fff;
-  background: var(--brand-blue);
-  border-radius: 8px;
-  transition: background-color .18s;
-}
-
-.cta:hover { background: var(--brand-blue-strong); }
-.cta svg, .chevron { transition: transform .18s ease; }
-.cta:hover svg { transform: translateX(3px); }
-
-.examples {
-  --inset: 44px;
-  margin-top: 5px;
-  border-top: 2px solid var(--brand-blue);
-}
-
-.examples details { border-bottom: 1px solid var(--brand-line); }
-.examples summary {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) 20px;
-  align-items: center;
-  gap: 20px;
-  padding-block: clamp(20px, 1.8vw, 30px);
-  font-size: clamp(17px, 1.42vw, 23px);
-  font-weight: 550;
-  line-height: 1.33;
-  letter-spacing: -.03em;
-  list-style: none;
+  gap: 15px;
+  padding-inline: 28px;
+  min-height: 54px;
+  font-weight: 500;
   color: var(--brand-navy);
-  cursor: pointer;
+  background: white;
+  font-size: 16px;
+  border-radius: 99px;
+  transition: background .2s;
 }
-
-.examples summary::-webkit-details-marker { display: none; }
-.examples summary:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 4px; }
-.examples summary:hover, .examples details[open] summary, .icon { color: var(--brand-blue); }
-.examples details[open] .chevron { transform: rotate(180deg); }
-.examples p { margin: -6px 24px 24px var(--inset); font-size: clamp(14px, 1.05vw, 17px); }
-
-@media (width <= 1100px) {
-  .content { width: calc(100% - 80px); gap: 36px; }
+.copy a:hover { background: var(--sky); }
+@media (max-width: 960px) {
+  .layout { gap: 6%; }
+  .photo { aspect-ratio: 1.2; }
 }
-
-@media (width <= 780px) {
-  .content { grid-template-columns: minmax(0, 1fr); }
-  .section { padding-block: 46px; }
-  .description { max-width: 540px; margin-top: 18px; }
-  .examples { --inset: 34px; }
-  .examples summary { gap: 10px; font-size: 16px; }
-  .examples p { margin-right: 12px; }
-  .icon { width: 21px; }
-}
-
-@media (width <= 700px) {
-  .content { width: calc(100% - 40px); }
-  .intro h2 { font-size: clamp(31px, 8.5vw, 42px); }
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; gap: 34px; padding-block: 44px 54px; }
+  .photo { aspect-ratio: 1.76; }
+  .copy h2 { margin-top: 18px; font-size: clamp(34px, 8.3vw, 46px); }
+  .copy p { margin-bottom: 24px; }
+  .copy a { min-height: 48px; font-size: 15px; padding-inline: 21px; }
 }
