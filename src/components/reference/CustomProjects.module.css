@@ -9,7 +9,7 @@
   align-items: center;
 }
 .photo { position: relative; aspect-ratio: 1.62; }
-.photo img { object-fit: cover; object-position: 91% center; border-radius: clamp(30px, 3.4vw, 56px); }
+.photo img { object-fit: cover; border-radius: clamp(30px, 3.4vw, 56px); }
 .copy > span { color: #bae2ff; font-size: clamp(16px, 1.22vw, 20px); }
 .copy h2 {
   margin-block: 23px 16px;
