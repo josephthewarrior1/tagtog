@@ -28,9 +28,9 @@ export function ReferenceLanding() {
           </svg>
           <div className={styles.container}>
             <div className={styles.copy}>
-              <p className={styles.kicker}>Event management software</p>
+              <p className={styles.kicker}>AI-assisted event planning</p>
               <h1 id="hero-title">Everything in Flow.<br /><span>Everyone in Sync.</span></h1>
-              <p className={styles.intro}>Plan your event, assign tasks, and track guests from invitation to check-in.</p>
+              <p className={styles.intro}>Assign tasks, let AI summarize progress, and check in guests with a QR scan.</p>
               <div className={styles.actions}>
                 <Link href="/request-demo" className={styles.primary}>Book a demo</Link>
                 <a className={styles.explore} href="#platform">
@@ -42,9 +42,9 @@ export function ReferenceLanding() {
               <Image src="/images/events/qr-check-in.webp" alt="A guest shows his QR code at the registration desk" width={1536} height={1441} preload unoptimized />
               <div className={styles.session} aria-hidden="true">
                 <span><ScanQrCode size={25} strokeWidth={1.8} /></span>
-                <div>QR check-in<small>Registration desk</small></div>
+                <div>Guest pass<small>QR code verified</small></div>
               </div>
-              <div className={styles.admitted} aria-hidden="true"><Check size={22} strokeWidth={2.5} /> Checked in</div>
+              <div className={styles.admitted} aria-hidden="true"><Check size={22} strokeWidth={2.5} /> You’re in!</div>
             </div>
           </div>
         </section>
